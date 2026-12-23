@@ -30,7 +30,7 @@ jobs:
       github.repository == 'openai/codex-security' &&
       github.ref == 'refs/heads/main'
     name: publish verified GitHub release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
       contents: write
@@ -422,7 +422,7 @@ jobs:
     name: verify matching Action
     needs: [release, installed]
     if: needs.release.outputs.has-action == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -540,7 +540,7 @@ jobs:
     name: publish matching Action
     needs: [release, action-verify]
     if: needs.release.outputs.has-action == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: write
@@ -686,7 +686,7 @@ jobs:
     name: release status
     if: always()
     needs: [release, installed, action, container]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       RELEASE_RESULT: ${{ needs.release.result }}
       INSTALL_RESULT: ${{ needs.installed.result }}

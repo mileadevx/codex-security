@@ -38,7 +38,7 @@ permissions:
 
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
       cache-key: ${{ steps.key.outputs.key }}
@@ -94,7 +94,7 @@ jobs:
   bundle:
     needs: [prepare, unix, windows, musl]
     if: ${{ !cancelled() && (needs.prepare.result != 'success' || needs.prepare.outputs.cache-hit != 'true') }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:

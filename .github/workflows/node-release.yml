@@ -22,7 +22,7 @@ jobs:
   eligibility:
     if: github.repository == 'openai/codex-security'
     name: release tests / release eligibility
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
       contents: read
@@ -178,7 +178,7 @@ jobs:
         needs.recover-native.result == 'skipped') ||
        (needs.eligibility.outputs.mode == 'recover' && needs.recover-native.result == 'success' &&
         needs.sign-darwin.result == 'skipped'))
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
     outputs:
@@ -216,7 +216,7 @@ jobs:
     if: >-
       !cancelled() && needs.eligibility.result == 'success' && needs.native.result == 'success' &&
       (needs.eligibility.outputs.mode == 'recover' || needs.native.outputs.signed-darwin-id != '')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     env: *release-environment
@@ -375,7 +375,7 @@ jobs:
     needs: native
     if: ${{ !cancelled() && needs.native.result == 'success' }}
     name: release tests / ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     env: *release-environment
@@ -452,7 +452,7 @@ jobs:
       ((needs.verify.outputs.mode == 'publish' && needs.macos-review-items.result == 'success') ||
        (needs.verify.outputs.mode == 'recover' && needs.macos-review-items.result == 'skipped'))
     name: ${{ needs.verify.outputs.mode == 'recover' && 'Verify existing npm release' || 'Publish npm and container images' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: npm
     permissions:
       contents: read
@@ -531,7 +531,7 @@ jobs:
     if: ${{ !cancelled() && needs.publish.result == 'success' }}
     name: dispatch GitHub release
     needs: publish
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: write
 

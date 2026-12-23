@@ -44,7 +44,7 @@ jobs:
   fixture:
     name: Verify the PR scanner fixture
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       artifact: ${{ steps.fixture.outputs.artifact-id }}
@@ -97,7 +97,7 @@ jobs:
     name: Build and smoke-test Linux amd64
     needs: fixture
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.fixture.result == 'success') }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     permissions:
       contents: read

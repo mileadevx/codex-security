@@ -27,7 +27,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && github.ref_protected &&
       (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     # This job reads only trusted helpers and event metadata before caching public packages.
     cache-mode: write
     permissions:
@@ -89,7 +89,7 @@ jobs:
       group: invoice-desk-scan-${{ needs.target.outputs.pr && format('pr-{0}', needs.target.outputs.pr) || 'main' }}-${{ needs.target.outputs.sha }}
       cancel-in-progress: true
     environment: codex-security-smoke-test
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     cache-mode: read
     permissions:
