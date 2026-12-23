@@ -16,7 +16,7 @@ permissions:
 jobs:
   behavior:
     if: github.event.action != 'edited' || github.event.changes.base != null
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: invoice-desk-behavior-${{ github.event.pull_request.number }}-${{ matrix.node }}
       cancel-in-progress: true

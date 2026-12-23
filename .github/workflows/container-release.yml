@@ -12,7 +12,7 @@ permissions:
 jobs:
   source:
     if: github.repository == 'openai/codex-security'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
@@ -42,7 +42,7 @@ jobs:
   dispatch:
     name: Start the verified npm release backfill
     needs: source
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: write
     steps:

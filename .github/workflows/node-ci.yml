@@ -22,7 +22,7 @@ concurrency:
 jobs:
   classify-changes:
     name: classify changes
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: ${{ github.event_name == 'pull_request' && github.event.action == 'edited' && github.event.changes.base == null && 40 || 10 }}
     permissions:
       contents: read
@@ -87,7 +87,7 @@ jobs:
     name: typecheck and formatting
     if: needs.classify-changes.outputs.source-run == ''
     needs: classify-changes
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       contents: read
@@ -152,7 +152,7 @@ jobs:
     if: needs.classify-changes.outputs.package-required == 'true'
     name: build and check package
     needs: [classify-changes, native]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - &checkout-repository
@@ -310,7 +310,7 @@ jobs:
     if: needs.classify-changes.outputs.plugin-tests-required == 'true'
     name: MCP app tests (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: [classify-changes, package]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -445,7 +445,7 @@ jobs:
     name: deterministic eval contracts
     needs: classify-changes
     if: needs.classify-changes.outputs.eval-contracts == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - *checkout-repository
@@ -509,7 +509,7 @@ jobs:
         windows-test,
       ]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       actions: read

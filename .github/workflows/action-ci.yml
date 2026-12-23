@@ -45,7 +45,7 @@ jobs:
     if: &run-action-ci >-
       github.event_name != 'push' || github.ref == 'refs/heads/main' ||
       github.repository != 'openai/codex-security'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     outputs: &action-result
       result: ${{ job.status }}
@@ -93,7 +93,7 @@ jobs:
        github.repository != 'openai/codex-security') &&
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     outputs: *action-result
     steps:
@@ -146,7 +146,7 @@ jobs:
 
   dependencies:
     if: *run-action-ci
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs: *action-result
     steps:

@@ -30,7 +30,7 @@ jobs:
       github.repository == 'openai/codex-security' &&
       (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
     name: identify release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     outputs:
       version: ${{ steps.release.outputs.version }}
@@ -75,7 +75,7 @@ jobs:
     needs: identify
     if: needs.identify.outputs.version != ''
     name: update release PR
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     concurrency:
       # Different stages update one comment; do not discard a stage's first report.
@@ -114,7 +114,7 @@ jobs:
       ((github.event_name == 'workflow_dispatch' && inputs.watch) ||
       (github.event_name == 'workflow_run' && github.event.action == 'in_progress'))
     name: observe release milestones
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     concurrency:
       group: release-progress-watch-${{ inputs.run-id || github.event.workflow_run.id }}

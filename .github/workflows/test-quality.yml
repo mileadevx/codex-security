@@ -185,7 +185,7 @@ jobs:
     name: Runner inventory and timing
     if: always() && !cancelled() && inputs.compare-layouts
     needs: [runner]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - *actions-checkout
       - name: Set up TypeScript tools
@@ -232,7 +232,7 @@ jobs:
 
   mutation:
     name: Pure-module mutation trial
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - *actions-checkout
